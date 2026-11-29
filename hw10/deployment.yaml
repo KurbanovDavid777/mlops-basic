@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serve
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: serve
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1 # at most four pods during a rollout
+      maxUnavailable: 0 # and never fewer than three ready ones
+  template:
+    metadata:
+      labels:
+        app: serve
+    spec:
+      containers:
+        - name: serve
+          image: blob-serve:1.0.0
+          imagePullPolicy: IfNotPresent # the image is on the local node, not in a registry
+          ports:
+            - containerPort: 8000
+          lifecycle:
+            preStop:
+              exec:
+                # Keep answering while the Service stops routing to this pod:
+                # without the pause a few requests of a rollout hit a closed port.
+                command: ["sleep", "5"]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
