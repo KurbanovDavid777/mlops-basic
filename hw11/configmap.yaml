@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: serve-config
+data:
+  MODEL_PATH: /models/model.onnx
+  MAX_BATCH: "1000"

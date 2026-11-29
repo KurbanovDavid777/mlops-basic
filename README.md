@@ -13,6 +13,7 @@ Homework assignments for the MLOps course. Each assignment lives in its own fold
 | [hw7](hw7/) | Model registry and ONNX export | MLflow, ONNX, PyTorch |
 | [hw8](hw8/) | Docker images and Docker Compose | Docker, FastAPI, onnxruntime |
 | [hw10](hw10/) | Kubernetes Deployment and Service | Kubernetes, kubectl |
+| [hw11](hw11/) | ConfigMap, Secret, PVC and ResourceQuota | Kubernetes, Docker Compose |
 
 ## Working with an assignment
 
