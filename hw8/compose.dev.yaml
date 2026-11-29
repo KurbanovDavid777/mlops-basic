@@ -1,0 +1,22 @@
+# Development: no training in a container. The model comes from ./model on the host
+# (`uv run python -m mlops_hw8.export`) and the service code is edited live.
+services:
+  train:
+    profiles: ["train"]
+
+  serve:
+    depends_on: !reset []
+    volumes:
+      - ./model:/model:ro
+      - ./src:/app/src
+    command:
+      [
+        "uvicorn",
+        "mlops_hw8.app:create_app_from_env",
+        "--factory",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+      ]

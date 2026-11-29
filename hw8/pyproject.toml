@@ -1,0 +1,57 @@
+[project]
+name = "mlops-hw8"
+version = "0.1.0"
+description = "MLOps HW8: Docker images and Docker Compose"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+train = [
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxscript>=0.7.2",
+    "torch>=2.15.0",
+]
+serve = [
+    "fastapi>=0.165",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "uvicorn>=0.55.0",
+]
+dev = [
+    { include-group = "train" },
+    { include-group = "serve" },
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.113",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.13"
+root = ["./src"]

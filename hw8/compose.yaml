@@ -1,0 +1,37 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: docker/train.Dockerfile
+    image: blob-train:latest
+    volumes:
+      - model:/model
+
+  serve:
+    build:
+      context: .
+      dockerfile: docker/serve.Dockerfile
+    image: blob-serve:base
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /model/model.onnx
+    volumes:
+      - model:/model:ro
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  model:
