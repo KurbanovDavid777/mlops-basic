@@ -1,0 +1,89 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m mlops_hw6.fit
+    deps:
+    - path: src/mlops_hw6/block.py
+      hash: md5
+      md5: a2d3b6e513e244304b4f7d07136159f2
+      size: 573
+    - path: src/mlops_hw6/data.py
+      hash: md5
+      md5: 8d8d522fc76612b1a22def3f143bde7e
+      size: 1499
+    - path: src/mlops_hw6/experiment.py
+      hash: md5
+      md5: f0691cdeff8de6ce767d7a072a7ab10d
+      size: 1745
+    - path: src/mlops_hw6/fit.py
+      hash: md5
+      md5: fe18989e16623d4e00e6a0c5eb0a4c7e
+      size: 2296
+    - path: src/mlops_hw6/model.py
+      hash: md5
+      md5: ec09c527c1aa40d9bb3c8b7a38277e91
+      size: 858
+    - path: src/mlops_hw6/train.py
+      hash: md5
+      md5: d22ad85a0c457b31996cd6309d37053b
+      size: 1763
+    params:
+      params.yaml:
+        train:
+          lr: 0.01
+          epochs: 10
+          hidden_dim: 32
+          num_blocks: 2
+          batch_size: 32
+          seed: 0
+    outs:
+    - path: metrics/train.json
+      hash: md5
+      md5: 0c6e35ff65aa1f753693ddb7f02dbb61
+      size: 81
+  profile:
+    cmd: python -m mlops_hw6.profile
+    deps:
+    - path: src/mlops_hw6/block.py
+      hash: md5
+      md5: a2d3b6e513e244304b4f7d07136159f2
+      size: 573
+    - path: src/mlops_hw6/data.py
+      hash: md5
+      md5: 8d8d522fc76612b1a22def3f143bde7e
+      size: 1499
+    - path: src/mlops_hw6/experiment.py
+      hash: md5
+      md5: f0691cdeff8de6ce767d7a072a7ab10d
+      size: 1745
+    - path: src/mlops_hw6/model.py
+      hash: md5
+      md5: ec09c527c1aa40d9bb3c8b7a38277e91
+      size: 858
+    - path: src/mlops_hw6/profile.py
+      hash: md5
+      md5: 8a76c102100d39f4c7c225ecbd27b351
+      size: 4271
+    - path: src/mlops_hw6/train.py
+      hash: md5
+      md5: d22ad85a0c457b31996cd6309d37053b
+      size: 1763
+    params:
+      params.yaml:
+        profile:
+          n_samples: 8192
+          epochs: 5
+        train.batch_size: 32
+        train.hidden_dim: 32
+        train.lr: 0.01
+        train.num_blocks: 2
+        train.seed: 0
+    outs:
+    - path: metrics/profile.json
+      hash: md5
+      md5: c1134cb8d89461bd96a037ab39db41cb
+      size: 52
+    - path: profile/report.md
+      hash: md5
+      md5: 083c772a952154ae440c512ad7104698
+      size: 1631

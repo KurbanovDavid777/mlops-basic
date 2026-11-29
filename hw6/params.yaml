@@ -1,0 +1,11 @@
+train:
+  lr: 0.01
+  epochs: 10
+  hidden_dim: 32
+  num_blocks: 2
+  batch_size: 32
+  seed: 0
+
+profile:
+  n_samples: 8192 # more than in training, so that the timings are stable
+  epochs: 5

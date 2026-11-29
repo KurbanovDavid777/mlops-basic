@@ -1,0 +1,5 @@
+{
+  "train_loss": 0.0907,
+  "train_accuracy": 0.9902,
+  "val_accuracy": 0.9412
+}

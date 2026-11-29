@@ -1,0 +1,36 @@
+stages:
+  train:
+    cmd: python -m mlops_hw6.fit
+    deps:
+      - src/mlops_hw6/fit.py
+      - src/mlops_hw6/experiment.py
+      - src/mlops_hw6/train.py
+      - src/mlops_hw6/model.py
+      - src/mlops_hw6/block.py
+      - src/mlops_hw6/data.py
+    params:
+      - train
+    metrics:
+      - metrics/train.json:
+          cache: false
+  profile:
+    cmd: python -m mlops_hw6.profile
+    deps:
+      - src/mlops_hw6/profile.py
+      - src/mlops_hw6/experiment.py
+      - src/mlops_hw6/train.py
+      - src/mlops_hw6/model.py
+      - src/mlops_hw6/block.py
+      - src/mlops_hw6/data.py
+    params:
+      - train.lr
+      - train.hidden_dim
+      - train.num_blocks
+      - train.batch_size
+      - train.seed
+      - profile
+    outs:
+      - profile/report.md
+    metrics:
+      - metrics/profile.json:
+          cache: false
