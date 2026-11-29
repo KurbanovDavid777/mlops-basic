@@ -1,0 +1,34 @@
+[project]
+name = "mlops-hw5"
+version = "0.1.0"
+description = "MLOps HW5: experiment tracking with MLflow"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mlflow>=3.18.0",
+    "pandas>=3.1.1",
+    "tabulate>=0.10.0",
+    "torch>=2.15.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=0.0.113",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.13"
+root = ["./src"]
+
