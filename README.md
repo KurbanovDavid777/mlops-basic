@@ -9,6 +9,7 @@ Homework assignments for the MLOps course. Each assignment lives in its own fold
 | [hw3](hw3/) | Data versioning and pipelines | DVC, uv |
 | [hw4](hw4/) | Tests for a PyTorch pipeline | pytest, PyTorch |
 | [hw5](hw5/) | Experiment tracking with MLflow | MLflow, PyTorch |
+| [hw6](hw6/) | Experiment queue and profiling | DVC, MLflow, PyTorch |
 
 ## Working with an assignment
 
