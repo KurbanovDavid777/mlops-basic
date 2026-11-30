@@ -1,0 +1,43 @@
+# The same separation in Docker Compose: settings from a file, the key as a secret,
+# and the model in a volume that the model image fills.
+services:
+  model:
+    build: .
+    image: blob-model:2.0.0
+    command:
+      - sh
+      - -c
+      - cmp -s /model/model.onnx /models/model.onnx || { cp /model/model.onnx /models/model.onnx.tmp && mv /models/model.onnx.tmp /models/model.onnx; }
+    volumes:
+      - model:/models
+
+  serve:
+    build:
+      context: ../hw8
+      dockerfile: docker/serve.Dockerfile
+    image: blob-serve:base
+    ports:
+      - "8000:8000"
+    env_file:
+      - config.env
+    environment:
+      API_KEY_FILE: /run/secrets/api_key
+    secrets:
+      - api_key
+    volumes:
+      - model:/models:ro
+    depends_on:
+      model:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+volumes:
+  model:
+
+secrets:
+  api_key:
+    file: ./secrets/api_key

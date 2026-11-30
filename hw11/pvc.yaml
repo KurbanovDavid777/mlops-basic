@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model
+spec:
+  accessModes:
+    # Every replica reads the volume and an init container writes into it once.
+    # ReadWriteOnce limits the volume to one node, which is what the StorageClass
+    # of a local cluster supports; network storage would allow ReadWriteMany.
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Mi
