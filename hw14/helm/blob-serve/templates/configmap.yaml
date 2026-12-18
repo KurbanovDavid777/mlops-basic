@@ -1,0 +1,12 @@
+# The settings of the service. Its name stays the same from release to release, so a changed
+# ConfigMap is read by the new pods; the annotation checksum/config in the Deployment makes
+# the pods new whenever this file renders differently.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "blob-serve.fullname" . }}-config
+  labels:
+    {{- include "blob-serve.labels" . | nindent 4 }}
+data:
+  MODEL_PATH: {{ .Values.config.modelPath | quote }}
+  MAX_BATCH: {{ .Values.config.maxBatch | quote }}

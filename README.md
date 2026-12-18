@@ -16,6 +16,7 @@ Homework assignments for the MLOps course. Each assignment lives in its own fold
 | [hw11](hw11/) | ConfigMap, Secret, PVC and ResourceQuota | Kubernetes, Docker Compose |
 | [hw12](hw12/) | A check of the ConfigMap, Secret, PVC and quota | Kubernetes, kubectl |
 | [hw13](hw13/) | CI/CD with GitHub Actions | GitHub Actions, Docker, pytest |
+| [hw14](hw14/) | The service as a Helm chart | Helm, Kubernetes |
 
 ## Working with an assignment
 

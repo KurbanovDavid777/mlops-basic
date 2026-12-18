@@ -1,0 +1,27 @@
+{{- if .Values.quota.enabled }}
+# Ceilings of the namespace, and the requests and limits a container gets that declares none:
+# next to such a quota every container has to state them.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: {{ include "blob-serve.fullname" . }}-quota
+  labels:
+    {{- include "blob-serve.labels" . | nindent 4 }}
+spec:
+  hard:
+    {{- toYaml .Values.quota.hard | nindent 4 }}
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: {{ include "blob-serve.fullname" . }}-defaults
+  labels:
+    {{- include "blob-serve.labels" . | nindent 4 }}
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        {{- toYaml .Values.quota.defaultRequest | nindent 8 }}
+      default:
+        {{- toYaml .Values.quota.default | nindent 8 }}
+{{- end }}

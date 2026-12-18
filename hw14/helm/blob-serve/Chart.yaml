@@ -1,0 +1,5 @@
+apiVersion: v2
+name: blob-serve
+description: "The blob classifier as a service: ConfigMap, PVC and quota of a namespace"
+type: application
+version: 0.1.0

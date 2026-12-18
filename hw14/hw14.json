@@ -1,0 +1,58 @@
+{
+  "homework": "hw14",
+  "date": "2026-12-18T10:18:35+00:00",
+  "release": "blob",
+  "chart": "hw14/helm/blob-serve",
+  "helm": "v4.3.3+gcd79a89",
+  "namespace": "hw14-check",
+  "cluster": {
+    "context": "docker-desktop",
+    "version": "v1.36.1"
+  },
+  "checks": [
+    {
+      "name": "helm lint",
+      "passed": true,
+      "detail": "1 chart(s) linted, 0 chart(s) failed"
+    },
+    {
+      "name": "helm template renders the chart",
+      "passed": true,
+      "detail": "7 objects: ConfigMap blob-serve-config, Deployment blob-serve, LimitRange blob-serve-defaults, PersistentVolumeClaim blob-serve-model, Pod blob-serve-test, ResourceQuota blob-serve-quota, Service blob-serve"
+    },
+    {
+      "name": "revision 1: two pods serve the model",
+      "passed": true,
+      "detail": "2 pods ready, val_accuracy 0.9412; model 5654de82809aa49a... as in blob-model:2.0.0"
+    },
+    {
+      "name": "revision 2: one pod, one row per request",
+      "passed": true,
+      "detail": "1 new pod, checksum 45d5bd66 -> 6c2459eb; two rows -> 413 {\"detail\":\"at most 1 rows in one request\"}, one row -> 200; the model is the same"
+    },
+    {
+      "name": "revision 3: another model image",
+      "passed": true,
+      "detail": "model f3af71466fa20e52... as in blob-serve:1.0.0; val_accuracy 0.7451; 2 pods ready"
+    },
+    {
+      "name": "rollback to revision 1",
+      "passed": true,
+      "detail": "2 pods ready, val_accuracy 0.9412; the model is 5654de82809aa49a... as after the install; two rows -> 200; checksum 45d5bd66 again"
+    },
+    {
+      "name": "the history of the release",
+      "passed": true,
+      "detail": "revisions [1, 2, 3, 4]; the values of revision 4 are those of revision 1"
+    },
+    {
+      "name": "helm test",
+      "passed": true,
+      "detail": "Phase:          Succeeded"
+    }
+  ],
+  "error": "",
+  "namespace_deleted": true,
+  "passed": true,
+  "duration_seconds": 66
+}

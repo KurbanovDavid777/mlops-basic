@@ -1,0 +1,90 @@
+# Defaults: the configuration of HW11. Every value can be overridden with --set or -f.
+
+# The objects are named after the release and this name: blob-serve, blob-serve-config, ...
+nameOverride: serve
+fullnameOverride: ""
+
+replicaCount: 2
+
+# The service: the model-free image of HW8.
+image:
+  repository: blob-serve
+  tag: base
+  pullPolicy: IfNotPresent
+
+# The model: an image with the file /model/model.onnx. An init container copies it into the
+# volume, unless the volume already holds the same file. The tag is the model version.
+model:
+  repository: blob-model
+  tag: "2.0.0"
+  pullPolicy: IfNotPresent
+
+# Settings of the service. They go into the ConfigMap, and a change of them rolls the pods out.
+config:
+  modelPath: /models/model.onnx
+  maxBatch: 1000
+
+# The Secret with the key ``api-key`` is created outside the chart; the pods wait for it.
+secret:
+  name: serve-secret
+
+service:
+  type: ClusterIP
+  port: 80
+
+persistence:
+  accessModes:
+    # Every replica reads the volume and an init container writes into it once.
+    # ReadWriteOnce limits the volume to one node, which is what the StorageClass
+    # of a local cluster supports; network storage would allow ReadWriteMany.
+    - ReadWriteOnce
+  size: 64Mi
+  # storageClassName: ""
+
+# The service container.
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+# The init container that copies the model.
+modelResources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi
+
+# The probes call GET /health on port 8000.
+probes:
+  path: /health
+  periodSeconds: 2
+
+# A pod that is being removed keeps answering this long, until the Service stops routing to it.
+preStopSeconds: 5
+
+# Ceilings of the namespace. Next to such a quota every container has to state requests and
+# limits; the LimitRange gives them to a container that declares none.
+quota:
+  enabled: true
+  hard:
+    pods: "10"
+    requests.cpu: 500m
+    requests.memory: 512Mi
+    limits.cpu: "2"
+    limits.memory: 1Gi
+    persistentvolumeclaims: "2"
+  defaultRequest:
+    cpu: 50m
+    memory: 64Mi
+  default:
+    cpu: 500m
+    memory: 256Mi
+
+# The pod of `helm test` sends its requests with Python from this image.
+tests:
+  image: blob-serve:base
