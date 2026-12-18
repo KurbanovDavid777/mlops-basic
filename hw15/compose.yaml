@@ -1,0 +1,25 @@
+# Airflow on one machine. The standalone command starts the webserver, the scheduler and
+# the triggerer in one container, and creates the admin user with a password on the first
+# start; `docker compose logs airflow` prints it.
+services:
+  airflow:
+    build: .
+    image: blob-airflow:2.11.0
+    command: standalone
+    init: true
+    ports:
+      - "8085:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      # FileSensor looks for its path through a connection of the type "file".
+      AIRFLOW_CONN_FS_DEFAULT: '{"conn_type": "fs"}'
+    volumes:
+      - data:/opt/airflow/data
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  data:

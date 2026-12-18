@@ -1,0 +1,39 @@
+[project]
+name = "mlops-hw15"
+version = "0.1.0"
+description = "MLOps HW15: an ETL DAG in Apache Airflow"
+readme = "README.md"
+# Airflow 2.11 runs on Python up to 3.12.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "apache-airflow>=2.11.0,<2.12",
+    "pandas>=2.1.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.113",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.12"
+root = ["./src"]

@@ -1,0 +1,11 @@
+.venv
+.airflow
+data
+reports
+__pycache__
+*.pyc
+.ruff_cache
+.pytest_cache
+.coverage
+tests
+hw15.json

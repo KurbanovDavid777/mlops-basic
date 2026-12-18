@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [hw3, hw4, hw5, hw6, hw7, hw8, hw12, hw13]
+        project: [hw3, hw4, hw5, hw6, hw7, hw8, hw12, hw13, hw14, hw15]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [hw4, hw8, hw12, hw13]
+        project: [hw4, hw8, hw12, hw13, hw14, hw15]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
