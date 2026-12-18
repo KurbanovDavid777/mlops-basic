@@ -1,0 +1,64 @@
+{
+  "homework": "hw12",
+  "date": "2026-12-18T07:33:20+00:00",
+  "namespace": "hw12-check",
+  "cluster": {
+    "context": "docker-desktop",
+    "version": "v1.36.1"
+  },
+  "images": {
+    "service": "blob-serve:base",
+    "model": "blob-model:2.0.0"
+  },
+  "checks": [
+    {
+      "name": "pods wait for the Secret",
+      "passed": true,
+      "detail": "2 pods not ready: MountVolume.SetUp failed for volume \"api-key\" : secret \"serve-secret\" not found"
+    },
+    {
+      "name": "the same pods start once it exists",
+      "passed": true,
+      "detail": "2 of 2 pods ready, none recreated"
+    },
+    {
+      "name": "the service answers on its name",
+      "passed": true,
+      "detail": "GET /health -> 200 {\"status\":\"ok\",\"model\":\"model.onnx\",\"val_accuracy\":\"0.9412\"}"
+    },
+    {
+      "name": "a request without the key gets 401",
+      "passed": true,
+      "detail": "POST /predict with two rows, no key -> 401 {\"detail\":\"invalid or missing X-API-Key\"}"
+    },
+    {
+      "name": "a request with the key gets 200",
+      "passed": true,
+      "detail": "POST /predict with two rows and the key -> 200 {\"classes\":[1,1],\"scores\":[0.9512457251548767,0.9971814155578613]}"
+    },
+    {
+      "name": "the key is a file, not an environment variable",
+      "passed": true,
+      "detail": "/etc/serve/secrets/api-key holds the key, the environment does not"
+    },
+    {
+      "name": "MAX_BATCH from the ConfigMap limits a request",
+      "passed": true,
+      "detail": "MAX_BATCH=1 in the pod; two rows -> 413 {\"detail\":\"at most 1 rows in one request\"}, one row -> 200 {\"classes\":[1],\"scores\":[0.9512457251548767]}"
+    },
+    {
+      "name": "the PVC and the model survive the pods",
+      "passed": true,
+      "detail": "2 new pods on the PVC ce3bc3c4-66f8...; the model 5654de82809aa49a... before and after, as in blob-model:2.0.0"
+    },
+    {
+      "name": "the quota stops the fifth pod",
+      "passed": true,
+      "detail": "4 of 5 pods ready, limits.cpu 2 of 2 used; event: exceeded quota: mlops-quota, requested: limits.cpu=500m,limits.memory=256Mi, used: limits.cpu=2,limits.memory=1Gi, limited: limits.cpu=2,limits.memory=1Gi"
+    }
+  ],
+  "error": "",
+  "namespace_deleted": true,
+  "passed": true,
+  "duration_seconds": 64
+}
