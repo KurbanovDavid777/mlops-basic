@@ -1,0 +1,479 @@
+{
+  "homework": "hw13",
+  "date": "2026-12-18T07:42:02+00:00",
+  "workflow": ".github/workflows/ci.yml",
+  "jobs": [
+    {
+      "job": "Lint hw3",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw4",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw5",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw6",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw7",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.2,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw8",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw12",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Lint hw13",
+      "passed": true,
+      "steps": [
+        {
+          "name": "The lock file is up to date",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "ruff",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "ty",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    },
+    {
+      "job": "Test hw4",
+      "passed": true,
+      "steps": [
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "pytest with coverage",
+          "status": "ok",
+          "seconds": 2.1,
+          "output": ""
+        },
+        {
+          "name": "Summary of the reports",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "summary": "## hw4: 13 passed, 0 failed, 0 errors, 0 skipped (1.6 s)\n\n| File | Statements | Covered | Cover |\n| ---- | ---------: | ------: | ----: |\n| `mlops_hw4/__init__.py` | 0 | 0 | - |\n| `mlops_hw4/block.py` | 11 | 11 | 100% |\n| `mlops_hw4/data.py` | 11 | 11 | 100% |\n| `mlops_hw4/model.py` | 13 | 13 | 100% |\n| `mlops_hw4/train.py` | 28 | 28 | 100% |\n| **Total** | **63** | **63** | **100%** |\n"
+    },
+    {
+      "job": "Test hw8",
+      "passed": true,
+      "steps": [
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "pytest with coverage",
+          "status": "ok",
+          "seconds": 6.2,
+          "output": ""
+        },
+        {
+          "name": "Summary of the reports",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "summary": "## hw8: 6 passed, 0 failed, 0 errors, 0 skipped (5.4 s)\n\n| File | Statements | Covered | Cover |\n| ---- | ---------: | ------: | ----: |\n| `mlops_hw8/__init__.py` | 0 | 0 | - |\n| `mlops_hw8/app.py` | 50 | 48 | 96% |\n| `mlops_hw8/block.py` | 11 | 11 | 100% |\n| `mlops_hw8/data.py` | 17 | 5 | 29% |\n| `mlops_hw8/export.py` | 53 | 29 | 55% |\n| `mlops_hw8/model.py` | 13 | 12 | 92% |\n| `mlops_hw8/train.py` | 31 | 8 | 26% |\n| **Total** | **175** | **113** | **65%** |\n"
+    },
+    {
+      "job": "Test hw12",
+      "passed": true,
+      "steps": [
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "pytest with coverage",
+          "status": "ok",
+          "seconds": 1.0,
+          "output": ""
+        },
+        {
+          "name": "Summary of the reports",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "summary": "## hw12: 4 passed, 0 failed, 0 errors, 0 skipped (0.8 s)\n\n| File | Statements | Covered | Cover |\n| ---- | ---------: | ------: | ----: |\n| `mlops_hw12/__init__.py` | 0 | 0 | - |\n| `mlops_hw12/check.py` | 234 | 80 | 34% |\n| `mlops_hw12/cluster.py` | 42 | 18 | 43% |\n| **Total** | **276** | **98** | **36%** |\n"
+    },
+    {
+      "job": "Test hw13",
+      "passed": true,
+      "steps": [
+        {
+          "name": "Install from the lock file",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        },
+        {
+          "name": "pytest with coverage",
+          "status": "ok",
+          "seconds": 0.5,
+          "output": ""
+        },
+        {
+          "name": "Summary of the reports",
+          "status": "ok",
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "summary": "## hw13: 8 passed, 0 failed, 0 errors, 0 skipped (0.1 s)\n\n| File | Statements | Covered | Cover |\n| ---- | ---------: | ------: | ----: |\n| `mlops_hw13/__init__.py` | 0 | 0 | - |\n| `mlops_hw13/local.py` | 100 | 65 | 65% |\n| `mlops_hw13/summary.py` | 71 | 66 | 93% |\n| **Total** | **171** | **131** | **77%** |\n"
+    },
+    {
+      "job": "Docker",
+      "passed": true,
+      "steps": [
+        {
+          "name": "Compose files are valid",
+          "status": "ok",
+          "seconds": 0.2,
+          "output": ""
+        },
+        {
+          "name": "Build the service image",
+          "status": "ok",
+          "seconds": 0.8,
+          "output": ""
+        },
+        {
+          "name": "The image has no PyTorch",
+          "status": "ok",
+          "seconds": 0.2,
+          "output": ""
+        },
+        {
+          "name": "Export a model",
+          "status": "ok",
+          "seconds": 2.0,
+          "output": ""
+        },
+        {
+          "name": "Start the image with the model",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        },
+        {
+          "name": "The image serves the model",
+          "status": "ok",
+          "seconds": 1.1,
+          "output": ""
+        },
+        {
+          "name": "Stop the container",
+          "status": "ok",
+          "seconds": 0.1,
+          "output": ""
+        }
+      ],
+      "summary": ""
+    }
+  ],
+  "tests": {
+    "hw4": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": "100%",
+      "covered": 63,
+      "statements": 63,
+      "files": {
+        "mlops_hw4/__init__.py": "-",
+        "mlops_hw4/block.py": "100%",
+        "mlops_hw4/data.py": "100%",
+        "mlops_hw4/model.py": "100%",
+        "mlops_hw4/train.py": "100%"
+      }
+    },
+    "hw8": {
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": "65%",
+      "covered": 113,
+      "statements": 175,
+      "files": {
+        "mlops_hw8/__init__.py": "-",
+        "mlops_hw8/app.py": "96%",
+        "mlops_hw8/block.py": "100%",
+        "mlops_hw8/data.py": "29%",
+        "mlops_hw8/export.py": "55%",
+        "mlops_hw8/model.py": "92%",
+        "mlops_hw8/train.py": "26%"
+      }
+    },
+    "hw12": {
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": "36%",
+      "covered": 98,
+      "statements": 276,
+      "files": {
+        "mlops_hw12/__init__.py": "-",
+        "mlops_hw12/check.py": "34%",
+        "mlops_hw12/cluster.py": "43%"
+      }
+    },
+    "hw13": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": "77%",
+      "covered": 131,
+      "statements": 171,
+      "files": {
+        "mlops_hw13/__init__.py": "-",
+        "mlops_hw13/local.py": "65%",
+        "mlops_hw13/summary.py": "93%"
+      }
+    }
+  },
+  "image": {
+    "name": "blob-serve:ci",
+    "size_mb": 467
+  },
+  "not_run_here": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "astral-sh/setup-uv"
+  ],
+  "passed": true,
+  "duration_seconds": 17
+}
