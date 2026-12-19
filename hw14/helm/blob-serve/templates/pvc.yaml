@@ -1,0 +1,16 @@
+# The model lives in this claim and outlives every pod and every revision of the release.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "blob-serve.fullname" . }}-model
+  labels:
+    {{- include "blob-serve.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    {{- toYaml .Values.persistence.accessModes | nindent 4 }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.size }}
+  {{- if .Values.persistence.storageClassName }}
+  storageClassName: {{ .Values.persistence.storageClassName }}
+  {{- end }}

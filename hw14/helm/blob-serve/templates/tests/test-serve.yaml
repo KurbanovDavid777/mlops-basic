@@ -1,0 +1,57 @@
+# `helm test`: a pod that asks the Service the three questions of HW11: /health answers,
+# a request without the key is refused, a request with the key is answered.
+# The pod has no labels: with those of the selector it would become an endpoint of the
+# Service and receive requests that it cannot answer.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "blob-serve.fullname" . }}-test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  containers:
+    - name: test
+      # Any image with Python: the model is not needed to send the requests.
+      image: {{ .Values.tests.image | quote }}
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-c"]
+      args:
+        - |
+          import sys, urllib.error, urllib.request
+          base = "http://{{ include "blob-serve.fullname" . }}:{{ .Values.service.port }}"
+          key = open("/etc/serve/secrets/api-key").read().strip()
+          rows = b'{"features": [[0,0,0,0,0,0,0,0], [1,1,1,1,1,1,1,1]]}'
+
+          def call(path, body=None, key=None):
+              headers = {"Content-Type": "application/json"}
+              if key:
+                  headers["X-API-Key"] = key
+              request = urllib.request.Request(base + path, data=body, headers=headers)
+              try:
+                  with urllib.request.urlopen(request, timeout=10) as answer:
+                      return answer.status, answer.read().decode()
+              except urllib.error.HTTPError as error:
+                  return error.code, error.read().decode()
+
+          health = call("/health")
+          without, with_key = call("/predict", rows), call("/predict", rows, key)
+          print("health:", *health, "| no key:", without[0], "| with key:", with_key[0])
+          passed = health[0] == 200 and without[0] == 401 and with_key[0] == 200
+          sys.exit(0 if passed else 1)
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi
+      volumeMounts:
+        - name: api-key
+          mountPath: /etc/serve/secrets
+          readOnly: true
+  volumes:
+    - name: api-key
+      secret:
+        secretName: {{ .Values.secret.name }}

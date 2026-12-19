@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blob-serve.fullname" . }}
+  labels:
+    {{- include "blob-serve.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "blob-serve.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Never fewer ready pods than the replicas, and at most one pod more.
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        {{- include "blob-serve.labels" . | nindent 8 }}
+      annotations:
+        # The hash of the rendered ConfigMap. Changed settings change it, and a changed
+        # pod template rolls the pods out: the new ones read the new ConfigMap at their start.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      initContainers:
+        # The service image has no model: copy it from the model image into the volume,
+        # unless the volume already holds the same file. Another model image replaces the file.
+        - name: model
+          image: "{{ .Values.model.repository }}:{{ .Values.model.tag }}"
+          imagePullPolicy: {{ .Values.model.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - cmp -s /model/model.onnx /models/model.onnx || { cp /model/model.onnx /models/model.onnx.$HOSTNAME.tmp && mv /models/model.onnx.$HOSTNAME.tmp /models/model.onnx; }
+          resources:
+            {{- toYaml .Values.modelResources | nindent 12 }}
+          volumeMounts:
+            - name: model
+              mountPath: /models
+      containers:
+        - name: serve
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "blob-serve.fullname" . }}-config
+          env:
+            - name: API_KEY_FILE
+              value: /etc/serve/secrets/api-key
+          ports:
+            - containerPort: 8000
+          lifecycle:
+            preStop:
+              exec:
+                # Keep answering while the Service stops routing to this pod:
+                # without the pause a few requests of a rollout hit a closed port.
+                command: ["sleep", "{{ .Values.preStopSeconds }}"]
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.probes.path }}
+              port: 8000
+            periodSeconds: {{ .Values.probes.periodSeconds }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.probes.path }}
+              port: 8000
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+            - name: api-key
+              mountPath: /etc/serve/secrets
+              readOnly: true
+      volumes:
+        - name: model
+          persistentVolumeClaim:
+            claimName: {{ include "blob-serve.fullname" . }}-model
+        - name: api-key
+          secret:
+            secretName: {{ .Values.secret.name }}

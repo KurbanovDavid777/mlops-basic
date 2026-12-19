@@ -1,0 +1,12 @@
+{{ include "blob-serve.fullname" . }} is installed in the namespace {{ .Release.Namespace }}.
+
+The Secret is not part of the chart, and the pods wait for it:
+
+  kubectl create secret generic {{ .Values.secret.name }} -n {{ .Release.Namespace }} --from-literal=api-key=<key>
+
+Then:
+
+  kubectl rollout status deployment/{{ include "blob-serve.fullname" . }} -n {{ .Release.Namespace }}
+  kubectl port-forward -n {{ .Release.Namespace }} service/{{ include "blob-serve.fullname" . }} 8000:{{ .Values.service.port }}
+  curl -s localhost:8000/health
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

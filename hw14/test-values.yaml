@@ -1,0 +1,5 @@
+# One pod and one row per request: for the upgrade and the rollback in the README and in
+# the check. `helm upgrade` starts from the values of the chart, not from the last release.
+replicaCount: 1
+config:
+  maxBatch: 1
