@@ -1,0 +1,125 @@
+# CI of the whole repository: every Python project is linted, the tests run with reports,
+# and the service image is built and started the way it runs outside the training framework.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run; on main every run ends.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [hw3, hw4, hw5, hw6, hw7, hw8, hw12, hw13]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: ${{ matrix.project }}/uv.lock
+      - name: The lock file is up to date
+        run: uv lock --check
+      - name: Install from the lock file
+        run: uv sync --locked --group dev
+      - name: ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: ty
+        run: uv run ty check
+
+  test:
+    name: Test ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [hw4, hw8, hw12, hw13]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: ${{ matrix.project }}/uv.lock
+      - name: Install from the lock file
+        run: uv sync --locked --group dev
+      - name: pytest with coverage
+        run: >
+          uv run pytest
+          --junitxml=reports/junit.xml
+          --cov=src --cov-report=xml:reports/coverage.xml --cov-report=term
+      - name: Summary of the reports
+        if: always()
+        run: python ../hw13/src/mlops_hw13/summary.py ${{ matrix.project }} reports >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pytest-${{ matrix.project }}
+          path: ${{ matrix.project }}/reports/
+          if-no-files-found: warn
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: hw8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: hw8/uv.lock
+      - name: Compose files are valid
+        run: |
+          docker compose -f compose.yaml -f compose.dev.yaml config --quiet
+          docker compose -f ../hw11/compose.yaml config --quiet
+      - name: Build the service image
+        run: docker build -f docker/serve.Dockerfile -t blob-serve:ci .
+      - name: The image has no PyTorch
+        run: >
+          docker run --rm blob-serve:ci python -c
+          "import importlib.util; raise SystemExit(importlib.util.find_spec('torch') is not None)"
+      - name: Export a model
+        run: uv run --locked python -m mlops_hw8.export --out model/model.onnx
+      - name: Start the image with the model
+        run: >
+          docker run -d --name serve --volume "$PWD/model:/model:ro"
+          --publish 8000:8000 blob-serve:ci
+      - name: The image serves the model
+        run: |
+          for _ in $(seq 20); do
+            curl --fail --silent localhost:8000/health && break
+            sleep 1
+          done
+          echo
+          curl --fail --silent -X POST localhost:8000/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"features": [[0,0,0,0,0,0,0,0], [1,1,1,1,1,1,1,1]]}'
+      - name: Stop the container
+        if: always()
+        run: docker rm --force serve
