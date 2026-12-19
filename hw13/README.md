@@ -9,8 +9,8 @@ image of [HW8](../hw8/) without PyTorch and starts it with a model.
 
 | Job | What runs | Matrix |
 | --- | --------- | ------ |
-| `lint` | `uv lock --check`, `uv sync --locked --group dev`, `ruff check` and `ruff format --check`, `ty check` | hw3, hw4, hw5, hw6, hw7, hw8, hw12, hw13 |
-| `test` | `uv sync --locked --group dev`, `pytest --junitxml=reports/junit.xml --cov=src --cov-report=xml:reports/coverage.xml`, a summary of the reports, the reports kept as an artifact | hw4, hw8, hw12, hw13 |
+| `lint` | `uv lock --check`, `uv sync --locked --group dev`, `ruff check` and `ruff format --check`, `ty check` | hw3, hw4, hw5, hw6, hw7, hw8, hw12, hw13, hw14, hw15 |
+| `test` | `uv sync --locked --group dev`, `pytest --junitxml=reports/junit.xml --cov=src --cov-report=xml:reports/coverage.xml`, a summary of the reports, the reports kept as an artifact | hw4, hw8, hw12, hw13, hw14, hw15 |
 | `docker` | `docker compose config --quiet` for both Compose files, `docker build` of the service image as `blob-serve:ci`, the image has no PyTorch, a model is exported and the image serves it | |
 
 The Docker job in detail:
@@ -85,10 +85,30 @@ Every test job ends with a summary on the page of the run, and keeps `junit.xml`
 | `mlops_hw13/local.py` | 100 | 65 | 65% |
 | `mlops_hw13/summary.py` | 71 | 66 | 93% |
 | **Total** | **171** | **131** | **77%** |
+
+## hw14: 9 passed, 0 failed, 0 errors, 0 skipped (0.5 s)
+
+| File | Statements | Covered | Cover |
+| ---- | ---------: | ------: | ----: |
+| `mlops_hw14/__init__.py` | 0 | 0 | - |
+| `mlops_hw14/check.py` | 263 | 86 | 33% |
+| `mlops_hw14/cluster.py` | 42 | 14 | 33% |
+| **Total** | **305** | **100** | **33%** |
+
+## hw15: 11 passed, 0 failed, 0 errors, 0 skipped (1.7 s)
+
+| File | Statements | Covered | Cover |
+| ---- | ---------: | ------: | ----: |
+| `mlops_hw15/__init__.py` | 0 | 0 | - |
+| `mlops_hw15/check.py` | 107 | 0 | 0% |
+| `mlops_hw15/etl.py` | 69 | 68 | 99% |
+| **Total** | **176** | **68** | **39%** |
 ```
 
 The service module `app.py` is covered to 96% by the tests of HW8; the training and export
-modules run only in the tests that train a model.
+modules run only in the tests that train a model. The scripts that check a cluster, HW12 and
+HW14, and the DAG of HW15 are run against the cluster and Airflow by their own checks, which
+is why their coverage here is low.
 
 ## What changed in the other folders
 
@@ -96,7 +116,8 @@ modules run only in the tests that train a model.
 | ------ | ------ |
 | hw4, hw8, hw12, hw13 | `pytest-cov` in the `dev` group; `reports/` and `.coverage` are ignored |
 
-Nothing else: the lock files of the four projects gained `pytest-cov` and `coverage`.
+Nothing else: the lock files of these four projects gained `pytest-cov` and `coverage`. HW14
+and HW15 came later, with `pytest-cov` from the start and in both matrices.
 
 ## Local run
 
@@ -114,17 +135,17 @@ it are skipped, except those with `if: always()`. The steps with an action need 
 left out. The text of the summary step goes into `hw13.json` instead of the run page. Docker
 has to run.
 
-The run of 2026-12-18: 51 steps in 17 s, of which the Docker job:
+The run of 2026-12-18: 65 steps in 21 s, of which the Docker job:
 
 ```
 docker       ok         0.2 s  Compose files are valid
-docker       ok         0.8 s  Build the service image
+docker       ok         1.1 s  Build the service image
 docker       ok         0.2 s  The image has no PyTorch
-docker       ok         2.0 s  Export a model
-docker       ok         0.1 s  Start the image with the model
+docker       ok         1.9 s  Export a model
+docker       ok         0.2 s  Start the image with the model
 docker       ok         1.1 s  The image serves the model
 docker       ok         0.1 s  Stop the container
-passed, 17 s
+passed, 21 s
 results: /Users/davidkurbanov/Desktop/PROJECTS/mlops/hw13/hw13.json
 ```
 
@@ -144,7 +165,7 @@ GitHub can run.
   "image": {"name": "blob-serve:ci", "size_mb": 467},
   "not_run_here": ["actions/checkout", "actions/upload-artifact", "astral-sh/setup-uv"],
   "passed": true,
-  "duration_seconds": 17
+  "duration_seconds": 21
 }
 ```
 

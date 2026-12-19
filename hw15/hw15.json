@@ -1,0 +1,66 @@
+{
+  "homework": "hw15",
+  "date": "2026-12-18T10:53:43+00:00",
+  "airflow": "2.11.0",
+  "dag": "blob_etl",
+  "checks": [
+    {
+      "name": "the four tasks succeed",
+      "passed": true,
+      "detail": "wait_for_file success, extract success, transform success, load success"
+    },
+    {
+      "name": "seven rows come in, four stay",
+      "passed": true,
+      "detail": "transform pushed {'file': '20261218.csv', 'rows_in': 7, 'invalid': 2, 'duplicates': 1, 'rows_out': 4}"
+    },
+    {
+      "name": "the invalid rows and the duplicates are gone",
+      "passed": true,
+      "detail": "4 rows in the processed file: labels [0, 1, 2, 2], no missing value, no duplicate"
+    },
+    {
+      "name": "every blob gets its radius",
+      "passed": true,
+      "detail": "the first row: 5.943, by hand 5.943"
+    },
+    {
+      "name": "the warehouse holds the day",
+      "passed": true,
+      "detail": "4 rows in the warehouse, mean radius 7.548; load pushed {'date': '20261218', 'rows': 4, 'mean_radius': 7.548, 'days_in_warehouse': 1}"
+    },
+    {
+      "name": "the second run of the day changes nothing",
+      "passed": true,
+      "detail": "the four tasks succeeded again, still 4 rows"
+    }
+  ],
+  "execution_date": "2026-12-18 00:00:00+00:00",
+  "tasks": {
+    "wait_for_file": "success",
+    "extract": "success",
+    "transform": "success",
+    "load": "success"
+  },
+  "xcom": {
+    "extract": {
+      "file": "20261218.csv",
+      "rows": 7
+    },
+    "transform": {
+      "file": "20261218.csv",
+      "rows_in": 7,
+      "invalid": 2,
+      "duplicates": 1,
+      "rows_out": 4
+    },
+    "load": {
+      "date": "20261218",
+      "rows": 4,
+      "mean_radius": 7.548,
+      "days_in_warehouse": 1
+    }
+  },
+  "passed": true,
+  "duration_seconds": 1
+}
